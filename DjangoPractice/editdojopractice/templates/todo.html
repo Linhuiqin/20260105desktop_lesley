@@ -1,0 +1,27 @@
+<h1>this is the todo page.</h1>
+
+<!-- <ul>
+    <li>temporary todo item A</li>
+    <li>temporary todo item B</li>
+</ul> -->
+
+<ul>
+    {% for to_do_item in all_items %}
+      <li>{{ to_do_item.content}}
+        <form action="/deleteTodo/{{to_do_item.id}}/" 
+              style="display:inline;" 
+              method="post">{% csrf_token %}
+            <input type="submit" value="Delete"/>
+        </form>
+      </li>
+    {% endfor %}
+</ul>
+
+
+<!-- 添加新表单,里面有新的表单标签.向/addTodo/这个URL发送一个http请求.
+当我们想在数据库中创建一些东西时,需要用post而不是get.input为输入标签,第一个为文本类型
+表单中的数据将会提交到addTodo这个URL,且只有一个属性,就是文本 -->
+<form action="/addTodo/" method="post">{% csrf_token %}
+    <input type="text" name="content"/>
+    <input type="submit" value="Add"/>
+</form>
