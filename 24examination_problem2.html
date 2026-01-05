@@ -1,0 +1,196 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>(i, j) 可分数列解空间分布图</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .grid-cell { transition: all 0.1s; }
+        .grid-cell:hover { transform: scale(1.2); z-index: 10; border-color: #fbbf24; }
+        .valid-cell { background-color: #3b82f6; cursor: pointer; }
+        .invalid-cell { background-color: #f1f5f9; }
+        .axis-label { font-size: 0.7rem; color: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen p-6 font-sans">
+
+    <div class="max-w-6xl mx-auto flex flex-col lg:flex-row gap-8">
+        
+        <div class="w-full lg:w-1/3 space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h1 class="text-xl font-bold text-slate-800 mb-2">解空间分布图</h1>
+                <p class="text-sm text-slate-500 mb-6">总项数 N = 4m + 2. <br>图中蓝点代表满足条件的 (i, j) 组合。</p>
+                
+                <div class="flex items-center gap-4 mb-6">
+                    <label class="font-bold text-slate-700">m = </label>
+                    <input type="number" id="mInput" value="2" min="1" max="6" class="border p-2 rounded w-20 text-center font-bold text-lg">
+                    <button onclick="generateHeatmap()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow transition">
+                        生成分布
+                    </button>
+                </div>
+
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between border-b pb-2">
+                        <span class="text-slate-500">总组合数 C(N, 2):</span>
+                        <span id="totalPairs" class="font-mono font-bold">--</span>
+                    </div>
+                    <div class="flex justify-between border-b pb-2">
+                        <span class="text-slate-500">有效组合数 (蓝点):</span>
+                        <span id="validPairs" class="font-mono font-bold text-blue-600">--</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-2">
+                        <span class="text-slate-500">当前概率 P:</span>
+                        <span id="prob" class="font-mono font-bold text-xl text-emerald-600">--</span>
+                    </div>
+                    <div class="text-xs text-slate-400 mt-1">
+                        目标证明: P > 1/8 (0.125)
+                    </div>
+                </div>
+            </div>
+
+            <div id="detailPanel" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hidden">
+                <h3 class="font-bold text-slate-700 mb-2 border-b pb-2">组合详情 (i=<span id="det-i"></span>, j=<span id="det-j"></span>)</h3>
+                <div id="det-groups" class="space-y-2 text-sm font-mono text-slate-600"></div>
+            </div>
+        </div>
+
+        <div class="w-full lg:w-2/3">
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 overflow-auto">
+                <div id="heatmapContainer" class="relative">
+                    <div class="flex items-center justify-center h-64 text-slate-300">
+                        点击左侧生成按钮...
+                    </div>
+                </div>
+            </div>
+            <div class="mt-2 text-center text-xs text-slate-400">
+                X轴: i (1 -> N) &nbsp;&nbsp; Y轴: j (1 -> N)
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function solvePartition(numbers) {
+            // 简单的回溯算法寻找等差数列分组
+            if (numbers.length === 0) return [];
+            
+            let start = numbers[0];
+            // 优化：最大公差不可能超过 (max - min) / 3
+            let maxD = Math.floor((numbers[numbers.length-1] - start) / 3);
+
+            for (let d = 1; d <= maxD; d++) {
+                const group = [start, start + d, start + 2*d, start + 3*d];
+                // 检查子集是否都在 numbers 里
+                let isValid = true;
+                for(let n of group) {
+                    if(!numbers.includes(n)) {
+                        isValid = false; 
+                        break;
+                    }
+                }
+
+                if (isValid) {
+                    const newPool = numbers.filter(n => !group.includes(n));
+                    const res = solvePartition(newPool);
+                    if (res !== null) {
+                        return [group, ...res];
+                    }
+                }
+            }
+            return null;
+        }
+
+        async function generateHeatmap() {
+            const m = parseInt(document.getElementById('mInput').value);
+            const N = 4 * m + 2;
+            const container = document.getElementById('heatmapContainer');
+            const totalPairsEl = document.getElementById('totalPairs');
+            const validPairsEl = document.getElementById('validPairs');
+            const probEl = document.getElementById('prob');
+            
+            container.innerHTML = '<div class="text-center py-20 text-slate-400"><i class="fas fa-spinner fa-spin"></i> 计算中... (m越大越慢)</div>';
+            
+            // 延迟执行以渲染 loading
+            setTimeout(() => {
+                let validCount = 0;
+                let totalCount = (N * (N - 1)) / 2;
+                
+                // 构建 Grid HTML
+                let gridHtml = `<div style="display: grid; grid-template-columns: 20px repeat(${N}, 1fr); gap: 2px;">`;
+                
+                // 表头 (X轴)
+                gridHtml += `<div></div>`; // 空角
+                for(let k=1; k<=N; k++) gridHtml += `<div class="text-center axis-label">${k}</div>`;
+
+                for (let j = 1; j <= N; j++) {
+                    // Y轴标签
+                    gridHtml += `<div class="text-right axis-label pr-1 self-center">${j}</div>`;
+                    
+                    for (let i = 1; i <= N; i++) {
+                        if (i >= j) {
+                            // 对角线及下方不显示 (因为组合不分先后且不可重复)
+                            gridHtml += `<div class="bg-slate-50 rounded-sm"></div>`;
+                            continue;
+                        }
+
+                        // 计算剩余项
+                        let pool = [];
+                        for(let k=1; k<=N; k++) {
+                            if (k !== i && k !== j) pool.push(k);
+                        }
+
+                        // 求解
+                        const solution = solvePartition(pool);
+                        
+                        if (solution) {
+                            validCount++;
+                            const solString = JSON.stringify(solution);
+                            gridHtml += `<div 
+                                class="grid-cell valid-cell w-full aspect-square rounded-sm shadow-sm"
+                                title="(${i}, ${j}) 可行"
+                                onmouseenter='showDetail(${i}, ${j}, ${solString})'
+                            ></div>`;
+                        } else {
+                            gridHtml += `<div class="grid-cell invalid-cell w-full aspect-square rounded-sm"></div>`;
+                        }
+                    }
+                }
+                gridHtml += `</div>`;
+                
+                container.innerHTML = gridHtml;
+                totalPairsEl.innerText = totalCount;
+                validPairsEl.innerText = validCount;
+                
+                const prob = (validCount / totalCount);
+                probEl.innerText = prob.toFixed(4) + (prob > 0.125 ? " > 0.125 ✅" : " ❌");
+                
+            }, 50);
+        }
+
+        function showDetail(i, j, solution) {
+            const panel = document.getElementById('detailPanel');
+            document.getElementById('det-i').innerText = i;
+            document.getElementById('det-j').innerText = j;
+            
+            let html = '';
+            solution.forEach((g, idx) => {
+                const d = g[1] - g[0];
+                html += `<div class="flex justify-between border-b border-slate-100 last:border-0 py-1">
+                    <span>组 ${idx+1}: [${g.join(', ')}]</span>
+                    <span class="text-slate-400 text-xs">d=${d}</span>
+                </div>`;
+            });
+            document.getElementById('det-groups').innerHTML = html;
+            panel.classList.remove('hidden');
+        }
+
+        // 初始化
+        generateHeatmap();
+    </script>
+</body>
+</html>
