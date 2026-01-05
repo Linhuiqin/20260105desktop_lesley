@@ -1,0 +1,69 @@
+{
+    "words": [
+        {
+            "word": "incremental",
+            "definition": "递增的，渐进的；指公司侧重于通过逐步、微小的改进来提升产品",
+            "status": "mastered",
+            "attempts": 1,
+            "created_at": "2025-12-11",
+            "mastered_at": "2025-12-12 14:22"
+        },
+        {
+            "word": "iteration",
+            "definition": "迭代，重复；指产品版本或设计上的演变过程",
+            "status": "mastered",
+            "attempts": 1,
+            "created_at": "2025-12-11",
+            "mastered_at": "2025-12-11 13:01"
+        },
+        {
+            "word": "ecosystem",
+            "definition": "生态系统；指公司正从行业的边缘附件，转移到整个水翼运动的核心体系中",
+            "status": "mastered",
+            "attempts": 2,
+            "created_at": "2025-12-11",
+            "mastered_at": "2025-12-11 13:02"
+        },
+        {
+            "word": "revenue",
+            "definition": "收入，营收；指公司在特定时期内通过销售产品所获得的资金",
+            "status": "mastered",
+            "attempts": 1,
+            "created_at": "2025-12-11",
+            "mastered_at": "2025-12-11 13:01"
+        },
+        {
+            "word": "trickle down",
+            "definition": "向下渗漏",
+            "status": "mastered",
+            "attempts": 1,
+            "created_at": "2025-12-11",
+            "mastered_at": "2025-12-11 13:02"
+        },
+        {
+            "word": "hardcore",
+            "definition": "硬核",
+            "status": "mastered",
+            "attempts": 1,
+            "created_at": "2025-12-11",
+            "mastered_at": "2025-12-11 13:01"
+        },
+        {
+            "word": "get around",
+            "definition": "绕过,规避",
+            "status": "mastered",
+            "attempts": 1,
+            "created_at": "2025-12-11",
+            "mastered_at": "2025-12-11 13:01"
+        },
+        {
+            "word": "lagoons",
+            "definition": "池塘,水池",
+            "status": "mastered",
+            "attempts": 1,
+            "created_at": "2025-12-11",
+            "mastered_at": "2025-12-11 13:02"
+        }
+    ],
+    "sentences": []
+}

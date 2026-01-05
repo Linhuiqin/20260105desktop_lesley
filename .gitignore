@@ -1,0 +1,22 @@
+
+# 忽略所有 .tmp 后缀的临时文件（大型临时文件常用此格式）
+*.tmp
+
+# 忽略所有 .log 后缀的日志文件（可能包含大量内容）
+*.log
+
+# 忽略 downloads 文件夹及其所有内容（通常存放下载的大型临时文件）
+downloads/
+
+# 忽略名为 temp_data 的文件夹（可能存放临时数据集）
+temp_data/
+
+# 忽略单个大型临时文件（如 backup_2025.zip）
+backup_2025.zip
+
+# 忽略根目录下的 large_files 文件夹，但不忽略子目录中的 large_files（精确匹配）
+/large_files/
+
+Xhs_video/
+Video_download/
+*.mp4

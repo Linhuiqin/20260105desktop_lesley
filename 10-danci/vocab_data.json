@@ -1,0 +1,85 @@
+{
+    "words": [
+        {
+            "word": "incremental",
+            "definition": "递增的，渐进的；指公司侧重于通过逐步、微小的改进来提升产品",
+            "status": "unmastered",
+            "attempts": 2,
+            "created_at": "2025-12-11 12:42",
+            "mastered_at": null
+        },
+        {
+            "word": "iteration",
+            "definition": "迭代，重复；指产品版本或设计上的演变过程",
+            "status": "mastered",
+            "attempts": 1,
+            "created_at": "2025-12-11 12:42",
+            "mastered_at": "2025-12-11 12:42"
+        },
+        {
+            "word": "ecosystem",
+            "definition": "生态系统；指公司正从行业的边缘附件，转移到整个水翼运动的核心体系中",
+            "status": "unmastered",
+            "attempts": 1,
+            "created_at": "2025-12-11 12:42",
+            "mastered_at": null
+        },
+        {
+            "word": "content",
+            "definition": "(adj.) 满足的；指不再满足于只提供辅助引擎，而是有更大的野心",
+            "status": "unmastered",
+            "attempts": 2,
+            "created_at": "2025-12-11 12:42",
+            "mastered_at": null
+        },
+        {
+            "word": "revenue",
+            "definition": "收入，营收；指公司在特定时期内通过销售产品所获得的资金",
+            "status": "unmastered",
+            "attempts": 2,
+            "created_at": "2025-12-11 12:42",
+            "mastered_at": null
+        },
+        {
+            "word": "hardcore",
+            "definition": "硬核",
+            "status": "mastered",
+            "attempts": 2,
+            "created_at": "2025-12-11 12:42",
+            "mastered_at": "2025-12-11 12:53"
+        },
+        {
+            "word": "lagoons",
+            "definition": "池塘,水池",
+            "status": "unmastered",
+            "attempts": 1,
+            "created_at": "2025-12-11 12:42",
+            "mastered_at": null
+        },
+        {
+            "word": "content (adj.)",
+            "definition": "满足的；指不再满足于只提供辅助引擎，而是有更大的野心",
+            "status": "unmastered",
+            "attempts": 2,
+            "created_at": "2025-12-11",
+            "mastered_at": null
+        },
+        {
+            "word": "trickle down",
+            "definition": "向下渗漏",
+            "status": "unmastered",
+            "attempts": 1,
+            "created_at": "2025-12-11",
+            "mastered_at": null
+        },
+        {
+            "word": "get around",
+            "definition": "绕过,规避",
+            "status": "unmastered",
+            "attempts": 2,
+            "created_at": "2025-12-11",
+            "mastered_at": null
+        }
+    ],
+    "sentences": []
+}

@@ -6,6 +6,7 @@
 import os,sys
 #获取文件路径
 path="/Users/linzhiying/Downloads/家教/高中课件/高一下/必修2/9统计/"
+path="/Users/linzhiying/Downloads/家教/第一学期2/第一学期课件/8八上课件/15分式方程"
 #定义函数
 def rename(path):
     #对目录下的文件进行遍历
@@ -13,8 +14,8 @@ def rename(path):
         #判断是否是文件(查找以专题开口以docx结尾的文件)
         #if(file.startswith("数学") and file.endswith("考试")):
         if(file.endswith(".docx")) or(file.endswith(".pptx")) or(file.endswith(".zip")):
-            newname=file.replace("-【上好课】高一数学同步备课系列（人教A版2019必修第二册）","")
-            #把‘-学易金卷：2025年高考第三次模拟考试’替换掉
+            newname=file.replace("-【上好课】八年级数学上册同步高效课堂（人教版）","")
+            #把‘数学人教版2024七年级上册’替换掉
             #重命名
             os.rename(os.path.join(path,file),os.path.join(path,newname))
 

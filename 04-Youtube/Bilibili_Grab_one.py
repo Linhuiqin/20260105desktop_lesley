@@ -6,8 +6,10 @@ from bs4 import BeautifulSoup
 import subprocess
 # from detail_video import video_bvid
 '''https://www.bilibili.com/video/BV1aP411n79W/?buvid=Y049510CE9D1217244F48076A39B99581C87&from_spmid=main.my-history.0.0&is_story_h5=false&mid=JmINzfGIn916C5O1zfI9OA%3D%3D&p=1&plat_id=116&share_from=ugc&share_medium=iphone&share_plat=ios&share_session_id=56619A2B-6F7C-49C5-84E1-40410CA14594&share_source=COPY&share_tag=s_i&spmid=united.player-video-detail.0.0&timestamp=1708937630&unique_k=r9xm7S1&up_id=515304117'''
-# video_bvid 是一个从外部得到的单个视频ID
-video_bvid = 'BV1aP411n79W'
+#https://www.bilibili.com/video/BV1RW411E7My/?spm_id_from=333.337.search-card.all.click&vd_source=388a831825e2feba2bccac97eccbf706
+#https://www.bilibili.com/video/BV1bdPhe6EqQ/?spm_id_from=333.337.search-card.all.click&vd_source=388a831825e2feba2bccac97eccbf706
+# # video_bvid 是一个从外部得到的单个视频ID
+video_bvid = 'BV1nm4y1M7zk'
 
 
 class BilibiliVideoAudio:
@@ -50,7 +52,7 @@ class BilibiliVideoAudio:
         try:
             # 发送请求下载视频或音频文件
             resp = requests.get(url, headers=self.headers).content
-            download_path = os.path.join('Grab_Stuff/04-Youtube/Video_download', filename)  # 构造下载路径
+            download_path = os.path.join('/Users/linzhiying/Grab_Stuff/04-Youtube/Video_download/', filename)  # 构造下载路径
             with open(download_path, mode='wb') as file:
                 file.write(resp)
             print("{:*^30}".format(f"下载完成：{filename}"))
@@ -95,7 +97,7 @@ def main():
         video_url = video_audio_info['video_url']
         audio_url = video_audio_info['audio_url']
         
-        processed_videos_path = 'Grab_Stuff/04-Youtube/Video_download'
+        processed_videos_path = '/Users/linzhiying/Grab_Stuff/04-Youtube/Video_download/'
         if not os.path.exists(processed_videos_path):
             os.makedirs(processed_videos_path)
         
@@ -103,8 +105,8 @@ def main():
         audio_filename = f"{title}.mp3"
         output_filename = f"{title} - combined.mp4"
         
-        video_file_path = os.path.join('Grab_Stuff/04-Youtube/Video_download', video_filename)
-        audio_file_path = os.path.join('Grab_Stuff/04-Youtube/Video_download', audio_filename)
+        video_file_path = os.path.join('/Users/linzhiying/Grab_Stuff/04-Youtube/Video_download/', video_filename)
+        audio_file_path = os.path.join('/Users/linzhiying/Grab_Stuff/04-Youtube/Video_download/', audio_filename)
         output_file_path = os.path.join(processed_videos_path, output_filename)
         
         bilibili.download_video_audio(video_url, video_filename)  # 下载视频
@@ -122,3 +124,6 @@ main()
 
 
 #直接复制过来的代码,修改了存储路径,用是能用,但是怎么音频和视频有点对不上
+# /Users/linzhiying/Grab_Stuff/04-Youtube/Video_download
+#有一个问题是视频下载下来了,音频也下载下来了.但是两个结合起来出现了问题.说找不到文件,于是我手动拿
+#剪印合并,下次研究下怎么把这个bug解决了 【Jordan Peterson_ “There was plenty of motivation to take me-哔哩哔哩】 https://b23.tv/WBS45oD

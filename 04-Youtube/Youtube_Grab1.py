@@ -45,14 +45,32 @@ cookies={
         '__Secure-3PSIDCC':'ABTWhQFmrlfu-UQQQrJg7awNmG9AEzqDiA5qHVO__BOF-WUl7CL7-MMDQ8Hor0xkGJ6OZTcy_Q',
         '__Secure-3PSIDTS':'sidts-CjEBYfD7Z5YU3Ullxth1o_x6Ri6I3XHAjEpuQK0ycEZ1Jj48sk-Oy-_KzCwioqp29JAuEAA',
                 }
+cookies={'__Secure-3PAPISID':'CAk5yhGRD1g7Pk3r/A8PnCttfMqaDGE9Fs',
+         '__Secure-3PSID':'g.a000wwiirlfPqddf-9JMU-ckCol9S9lReKU1Ajh9GQIaQ8WY1Evn2KoCdbTncxrLqLFJzv4BxwACgYKAasSARQSFQHGX2Mi2WPPK16T0ZIF95CXgMF35hoVAUF8yKqzofwL4vmXr3w6bTq8ZfYi0076',
+         '__Secure-3PSIDCC':'AKEyXzXKb7gm5FSvWl_AxKDm0B7B3OveG8QR_v7ogqr4LVgy1uNASuNSu_p5DlYyYt6K00PbOg',
+         '__Secure-3PSIDTS':'sidts-CjIBjplskA4xlH2hzewPw12_xmLWPicyDtHEn2NYSbqc1ginCU36Pu8LfgafC4xl5K6LuhAA',
+         '__Secure-ROLLOUT_TOKEN':'CL-L0uDRkrHXlAEQlPCL0omYjAMYmaTR9Z-ujQM%3D',
+         'APISID':'5yPYAgfXQIBKzxJN/APRiWia61fxxyF9DE',
+         'HSID':'A29PnnTrl1FoEtwnz',
+         'LOGIN_INFO':'AFmmF2swRQIhAJ1QP0eMJbYMbGvibumiH8GMAW_Yus8bS6GNhkRuUqsiAiBO7Xn2psREXe5RYcSaZmmND8Sq3oRfqMgwfa046W2fhg:QUQ3MjNmdy0tSktTOHJTcU5UM2tLaWdmSFViZ2NzVS1NUlBhOWQwei1hbUpqZ3QxZDAwV2hCRjJka3ZPZkJrU01fc0RrVXBuRlZuY0NIOTRpRzR3c0hyNFRrUXFUY0lnckFjaVdSTVdlOWNsSWdzaC11bHhnTGoxQXVSWlhIX3dGOEJ2c2RqV3lHVUlubUpZZS0xTjlUX0JfNWpWNTRvY2xn',
+         'PREF':'f4=4000000&f6=40000000&tz=Asia.Shanghai&f7=100',
+         'SAPISID':'CAk5yhGRD1g7Pk3r/A8PnCttfMqaDGE9Fs',
+         'SID':'g.a000wwiirlfPqddf-9JMU-ckCol9S9lReKU1Ajh9GQIaQ8WY1EvnFweJ4wMqFeSKjL6UPqeFFAACgYKAUcSARQSFQHGX2MiUu8PrTO7T7OTOXbL-ERsPhoVAUF8yKq_kEswZN7jUmbIf5weYfWF0076',
+         'SIDCC':'AKEyXzWO30enwWcGAqZ0FX8a-ORkBrN8EKKbqiUf7SGIQJPO0TS0pYMx-_AWtr0oRavhD2vpBQ',
+         'SSID':'Atwrmy-xG_XNLMY_O',
+         'VISITOR_INFO1_LIVE':'G-cj8G0b3jw',
+         'VISITOR_PRIVACY_METADATA':'CgJVUxIEGgAgHQ%3D%3D',
+         'YSC':'Oh4gqmn6LFs'
+}
 proxies={'https':'http://127.0.0.1:58591'}
 original_url='https://www.youtube.com/watch?v=Z_ikDlimN6A&t=134s'
-original_url2='https://www.youtube.com/watch?v=YZ6q1_kL51k'
+original_url2='https://www.youtube.com/watch?v=aMcjxSThD54'
 response=requests.get(original_url2,headers=headers,cookies=cookies,proxies=proxies)
 print('response-------',response)
 response_text=response.text#因为返回的是html格式的文件
 url_text=re.findall('var ytInitialPlayerResponse = (.*?);var',response_text)#是个list格式
 json_dict=json.loads(url_text[0])#转化为json格式
+print(url_text)
 video_url=json_dict['streamingData']['formats'][0]['url']
 video_url2=json_dict['streamingData']['adaptiveFormats']
 video_title=json_dict['videoDetails']['title']
@@ -88,4 +106,5 @@ with open('Grab_Stuff/04-Youtube/Video_download/'+video_title+'fromYoutube'+'.mp
 #但其实我还是应该要研究自己去下载,以及把这个字幕下载下来
 #下载等很久,还不知道是不能下载还是下载慢,有必要搞个进度条
 #搞了进度条也没用 根本就是没反应 怎么速度这么慢,是爬取太频繁了么
-#20250514更新,是下载下来了.好像只是下载速度太慢了而已
+#20250514更新,没成功过.之前那个文件夹的视频是B站下载的
+#20250519尝试下载新的油管视频,结果respond200,也返回Jason页面,但是获取视频地址一直获取不到
